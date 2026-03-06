@@ -35,18 +35,18 @@
             /* Count faz a contagem das bandas*/
             for (int i = 0; i < Program.ListaTarefas.Count; i++)
             {
-                Tarefa t = Program.ListaTarefas[i];
-                Console.WriteLine($"{i + 1}ª Tarefa  \nNome:{t.Name} \nDescrição: {t.Description} \nStatus da Tarefa: {t.TarefaStatus}" +
-                    $"\nData de Criação: {t.Date} \nEstimativa de Término: {t.ConclusionDate}");
-                Console.WriteLine("------------------------------------------------");
+                Tarefa t = Program.ListaTarefas[i]; //pega a tarefa na sua posição atual
+                Console.WriteLine($"{i + 1}ª Tarefa  {t.ToString}"); //override ToString
+                Console.WriteLine("-------------------------------------------------------------------");
 
             }
             if (pausar == true)
             {
-                Thread.Sleep(2000);
+                Thread.Sleep(1000);
+                Console.WriteLine();
                 Console.WriteLine("Digite qualquer tecla para voltar ao menu principal...");
                 Console.ReadKey();
-                return;
+                
             }
         }
 
@@ -74,9 +74,10 @@
 
             DateOnly? DataConvertida = null;
             DateOnly hoje = DateOnly.FromDateTime(DateTime.Now); //pega a data atual
+
             while (true)
             {
-                Console.WriteLine("Informe a data estimada de término (DD/MM/AA) ou pressione [ENTER] para pular: ");
+                Console.WriteLine("Informe a data estimada de término (DD/MM/AAAA) ou pressione [ENTER] para pular: ");
                 string date = Console.ReadLine();
 
                 if (string.IsNullOrEmpty(date))
@@ -88,10 +89,9 @@
                 {
                     if (DataAuxiliar < hoje)
                     {
-                        Console.WriteLine(" ");
+                        Console.WriteLine();
                         Console.WriteLine("A data de término não pode ser anterior a data atual! Tente novamente.");
-                        Console.WriteLine(" ");
-
+                        Console.WriteLine();
                         continue;
                     }
 
