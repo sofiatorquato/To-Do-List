@@ -32,11 +32,11 @@
                 Console.ReadKey();
                 return;
             }
-            /* Count faz a contagem das bandas*/
+            /* Count faz a contagem*/
             for (int i = 0; i < Program.ListaTarefas.Count; i++)
             {
                 Tarefa t = Program.ListaTarefas[i]; //pega a tarefa na sua posição atual
-                Console.WriteLine($"{i + 1}ª Tarefa  {t.ToString}"); //override ToString
+                Console.WriteLine($"{i + 1}ª Tarefa  {t.ToString()}"); //override ToString
                 Console.WriteLine("-------------------------------------------------------------------");
 
             }
